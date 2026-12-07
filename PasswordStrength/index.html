@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password</title>
+    <style>
+        body{
+            height: 100vh;
+            background-color: antiquewhite;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        #root{
+            height: fit-content;
+            width: fit-content;
+            background-color: orange;
+            /* display: flex;
+            justify-content: center;
+            align-items: center; */
+            padding: 20px;
+            text-align: center;
+            border-radius: 20px;
+        }
+        #form{
+            margin-bottom: 50px;
+            margin: auto;
+        }
+        #password{
+            font-size: 30px;
+            padding: 10px;
+            height: 30px;
+            width: 300px;
+        }
+        #button{
+            margin-top: 50px;
+            cursor: pointer;
+            height: 50px;
+            width: 150px;
+        }
+        #checker{
+            font-size: 30px;
+
+        }
+        #verdict{
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div id="root">
+        <form id="form">
+            <!-- <label for="password">Enter Your Password : </label> -->
+            <input type="text" id="password" placeholder="Enter Your Password" required>
+            <br>
+        </form>
+        <h3 id="checker">Your Password is : <span id="verdict">WEAK</span></h3>
+    </div>
+    <script src="./script.js"></script>
+</body>
+</html>

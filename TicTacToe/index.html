@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tic Tac Toe</title>
+  <style>
+    * { 
+      box-sizing: border-box; 
+    }
+    
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      /* Smooth gradient background */
+      background: linear-gradient(135deg, #0f1419 0%, #1a222e 100%);
+      color: #e6e6e6;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center; /* Centers everything perfectly vertically */
+      padding: 20px;
+    }
+    
+    h1 { 
+      color: #4ade80; 
+      margin: 0 0 15px; 
+      font-size: 3rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      /* Neon glow effect for heading */
+      text-shadow: 0 0 15px rgba(74, 222, 128, 0.4);
+    }
+
+    #status {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 25px;
+      min-height: 28px;
+      /* Pill-shaped status bar */
+      background: rgba(255, 255, 255, 0.05);
+      padding: 8px 24px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(5px);
+    }
+
+    #board {
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      grid-template-rows: repeat(3, 100px);
+      gap: 8px;
+      /* Glassmorphism board effect */
+      background: rgba(42, 51, 64, 0.6);
+      backdrop-filter: blur(10px);
+      padding: 12px;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .cell {
+      background: #1a2028;
+      border: 1px solid rgba(255, 255, 255, 0.02);
+      font-size: 54px;
+      font-weight: 800;
+      color: #f1f5f9;
+      cursor: pointer;
+      border-radius: 8px;
+      /* Smooth transition for hover effects */
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+    
+    .cell:hover:not(:disabled) { 
+      background: #243042; 
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+    
+    .cell:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    
+    .cell:disabled { 
+      cursor: not-allowed; 
+    }
+
+    /* Pop-in animation for X and O */
+    @keyframes popIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .x { 
+      color: #60a5fa; 
+      /* Blue neon glow */
+      text-shadow: 0 0 15px rgba(96, 165, 250, 0.6);
+      animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .o { 
+      color: #f87171; 
+      /* Red neon glow */
+      text-shadow: 0 0 15px rgba(248, 113, 113, 0.6);
+      animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    button.reset {
+      margin-top: 30px;
+      padding: 12px 30px;
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      /* Modern gradient button */
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3);
+      transition: all 0.3s ease;
+    }
+    
+    button.reset:hover { 
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(22, 163, 74, 0.5);
+    }
+    
+    button.reset:active {
+      transform: translateY(1px);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Tic Tac Toe</h1>
+  <div id="status">Player X's turn</div>
+
+  <div id="board">
+    <button class="cell" id="0"></button>
+    <button class="cell" id="1"></button>
+    <button class="cell" id="2"></button>
+    <button class="cell" id="3"></button>
+    <button class="cell" id="4"></button>
+    <button class="cell" id="5"></button>
+    <button class="cell" id="6"></button>
+    <button class="cell" id="7"></button>
+    <button class="cell" id="8"></button>
+  </div>
+
+  <button class="reset" id="resetBtn">Reset Game</button>
+
+  <script src="./script.js"></script>
+</body>
+</html>

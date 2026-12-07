@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter</title>
+    <style>
+        #root{
+            display: flex;
+            justify-content: start;
+            gap: 250px;
+            margin: auto;
+            /* margin-top: 300px; */
+        }
+        #inc{
+            background-color: green;
+            border: 2px solid black;
+            font-size: 40px;
+            height: 150px;
+            width: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        #dec{
+            background-color: red;
+            border: 2px solid black;
+            font-size: 40px;
+            height: 150px;
+            width: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        #reset{
+            font-size: 40px;
+            font-weight: bold;
+            width: 300px;
+            height: 100px;
+            margin-left: 100px;
+            margin-top: 100px;
+            color: rebeccapurple;
+        }
+        p{
+            font-size: 100px;
+            font-weight: bold;
+        }
+        #count{
+            margin-top: 100px;
+            font-size: 100px;
+        }
+    </style>
+</head>
+<body>
+    <div id="root">
+        <div id="inc"><p>+</p></div>
+        <div id="dec"><p>-</p></div>
+    </div>
+    <button id="reset">Reset</button>
+    <div id="count">Count is : 0</div>
+    <script src="./script.js"></script>
+</body>
+</html>

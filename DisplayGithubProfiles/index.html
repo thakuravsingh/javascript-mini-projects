@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Users Explorer</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <header class="header">
+        <h1>GitHub Users Explorer</h1>
+        <form id="searchForm" class="search-bar">
+            <input type="number" id="countInput" min="1" max="100" value="20" placeholder="Number of users (1–100)" required>
+            <button type="submit">Search</button>
+        </form>
+        <p id="status" class="status"></p>
+    </header>
+
+    <main id="root" class="users-grid"></main>
+
+    <script src="./first.js"></script>
+</body>
+</html>
